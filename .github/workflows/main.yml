@@ -1,0 +1,81 @@
+name: Build Geode Mod
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+env:
+  GEODE_SDK: ${{ runner.temp }}/geode
+
+jobs:
+  build-windows:
+    name: Build Windows (x64)
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Geode CLI
+        uses: geode-sdk/setup-geode@v1
+        with:
+          path: ${{ env.GEODE_SDK }}
+
+      - name: Configure CMake (Windows)
+        run: >
+          cmake -B build-win
+          -G "Visual Studio 17 2022"
+          -A x64
+          -DCMAKE_TOOLCHAIN_FILE=${{ env.GEODE_SDK }}/cmake/GeodeToolchain.cmake
+
+      - name: Build Windows Mod
+        run: cmake --build build-win --config Release
+
+      - name: Package .geode (Windows)
+        run: geode package build-win
+
+      - name: Upload Windows artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: mod-windows-x64
+          path: build-win/*.geode
+
+  build-android:
+    name: Build Android (arm64-v8a)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Geode CLI
+        uses: geode-sdk/setup-geode@v1
+        with:
+          path: ${{ env.GEODE_SDK }}
+
+      - name: Setup Android NDK
+        uses: android-actions/setup-ndk@v2
+        with:
+          ndk-version: r26d
+          catch: true
+
+      - name: Configure CMake (Android)
+        run: >
+          cmake -B build-android
+          -DCMAKE_TOOLCHAIN_FILE=${{ env.GEODE_SDK }}/cmake/GeodeToolchain.cmake
+          -DANDROID_ABI=arm64-v8a
+          -DANDROID_PLATFORM=android-23
+          -DCMAKE_ANDROID_NDK=${{ steps.setup-ndk.outputs.ndk-path }}
+
+      - name: Build Android Mod
+        run: cmake --build build-android --config Release
+
+      - name: Package .geode (Android)
+        run: geode package build-android
+
+      - name: Upload Android artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: mod-android-arm64
+          path: build-android/*.geode
