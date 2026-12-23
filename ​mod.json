@@ -1,0 +1,42 @@
+{
+	"geode": "6.0.0",
+	"gd": {
+		"win": "2.2091",
+		"android": "2.2091",
+		"mac": "2.2091",
+		"ios": "2.2091"
+	},
+	"version": "v1.0.0",
+	"id": "tuusuario.noclip_accuracy_endscreen",
+	"name": "Noclip Accuracy EndScreen",
+	"developer": "TuNombre",
+	"description": "Muestra Noclip XX.XX % con pulso infinito de escala en la EndScreen cuando usas Noclip.",
+	"settings": {
+		"habilitar-mod": {
+			"name": "Activar Noclip Accuracy",
+			"description": "Muestra el porcentaje en la pantalla de Level Complete si usaste Noclip.",
+			"type": "bool",
+			"default": true
+		},
+		"mostrar-en-100": {
+			"name": "Mostrar aunque sea 100.00 %",
+			"description": "Muestra Noclip 100.00 % al terminar con noclip activo aunque no hayas chocado.",
+			"type": "bool",
+			"default": false
+		},
+		"animacion-pulso": {
+			"name": "Pulso infinito",
+			"description": "Hace grande y chico el texto en bucle sin brillo al abrir la EndScreen.",
+			"type": "bool",
+			"default": true
+		},
+		"intensidad-pulso": {
+			"name": "Intensidad del pulso",
+			"description": "Multiplicador máximo de escala (ej. 1.10).",
+			"type": "float",
+			"default": 1.10,
+			"min": 1.02,
+			"max": 1.40
+		}
+	}
+}
